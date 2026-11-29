@@ -1,0 +1,19 @@
+[tools]
+go = "1.27.4"
+
+[tasks.check]
+description = "Check for known vulnerabilities"
+run = "go run golang.org/x/vuln/cmd/govulncheck@latest ./..."
+
+[tasks.test]
+description = "Run the tests"
+run = "go test ./..."
+
+[tasks.build]
+description = "Build opcom"
+run = "go build -trimpath -o bin/opcom ./cmd/opcom"
+
+[tasks.ci]
+description = "What Punchcard runs on push and PR"
+depends = ["check", "test", "build"]
+run = "go vet ./..."
